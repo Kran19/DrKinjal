@@ -1,4 +1,14 @@
 @if (request()->is('admin/*') && !request()->is('admin/login') && Auth::guard('admin')->check())
+@php
+    $firebaseWebConfig = [
+        'apiKey' => config('firebase.api_key'),
+        'authDomain' => config('firebase.auth_domain'),
+        'projectId' => config('firebase.project_id'),
+        'storageBucket' => config('firebase.storage_bucket'),
+        'messagingSenderId' => config('firebase.messaging_sender_id'),
+        'appId' => config('firebase.app_id'),
+    ];
+@endphp
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js"></script>
 <script>
@@ -10,14 +20,7 @@
     const READ_URL_TEMPLATE = @json(url('/admin/notifications/__ID__/read'));
     const SW_URL = @json(route('firebase.sw'));
     const VAPID_KEY = @json(config('firebase.vapid_key'));
-    const FIREBASE_CONFIG = @json([
-        'apiKey' => config('firebase.api_key'),
-        'authDomain' => config('firebase.auth_domain'),
-        'projectId' => config('firebase.project_id'),
-        'storageBucket' => config('firebase.storage_bucket'),
-        'messagingSenderId' => config('firebase.messaging_sender_id'),
-        'appId' => config('firebase.app_id'),
-    ]);
+    const FIREBASE_CONFIG = @json($firebaseWebConfig);
 
     const isFirebaseConfigured = Boolean(
         FIREBASE_CONFIG.apiKey &&
