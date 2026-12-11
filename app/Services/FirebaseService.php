@@ -43,8 +43,7 @@ class FirebaseService
      */
     public function isServerConfigured(): bool
     {
-        $path = $this->getCredentialsPath();
-        return is_file($path) && is_readable($path);
+        return $this->loadCredentials() !== null;
     }
 
     /**
