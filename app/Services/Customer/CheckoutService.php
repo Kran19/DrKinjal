@@ -33,7 +33,7 @@ class CheckoutService
      */
     public function placeOrder(array $checkoutData, array $paymentData = [])
     {
-        return DB::transaction(function () use ($checkoutData, $paymentData) {
+        $result = DB::transaction(function () use ($checkoutData, $paymentData) {
             Log::info('Starting order placement process', [
                 'customer_id' => $this->customer?->id,
                 'cart_items_count' => count($this->cart['items'] ?? [])
@@ -76,6 +76,13 @@ class CheckoutService
                 'payment' => $payment
             ];
         });
+
+        // Notify admins via Firebase FCM & store in-app notification after order commits
+        if (!empty($result['order'])) {
+            app(\App\Services\FirebaseService::class)->notifyAdminsNewOrder($result['order']);
+        }
+
+        return $result;
     }
 
     /**

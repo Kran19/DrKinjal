@@ -47,6 +47,14 @@ use App\Http\Controllers\Customer\UserController as CustomerUser;
 
 /*
 |--------------------------------------------------------------------------
+| FIREBASE MESSAGING SERVICE WORKER (ROOT SCOPE)
+|--------------------------------------------------------------------------
+*/
+Route::get('/firebase-messaging-sw.js', [AdminNotification::class, 'serviceWorker'])
+    ->name('firebase.sw');
+
+/*
+|--------------------------------------------------------------------------
 | ADMIN PANEL ROUTES
 |--------------------------------------------------------------------------
 */
@@ -226,10 +234,19 @@ Route::prefix('admin')->group(function () {
 
         /*
         |--------------------------------------------------------------------------
-        | NOTIFICATIONS
+        | NOTIFICATIONS (FIREBASE + IN-APP)
         |--------------------------------------------------------------------------
         */
-        Route::get('/notifications', [AdminNotification::class, 'index'])->name('admin.notifications.index');
+        Route::prefix('notifications')->name('admin.notifications.')->group(function () {
+            Route::get('/', [AdminNotification::class, 'index'])->name('index');
+            Route::get('/list', [AdminNotification::class, 'list'])->name('list');
+            Route::post('/fcm-token', [AdminNotification::class, 'saveToken'])->name('fcm-token');
+            Route::post('/mark-all-read', [AdminNotification::class, 'markAllRead'])->name('mark-all-read');
+            Route::post('/test', [AdminNotification::class, 'sendTest'])->name('test');
+            Route::post('/{id}/read', [AdminNotification::class, 'markAsRead'])->name('read');
+            Route::delete('/{id}', [AdminNotification::class, 'destroy'])->name('destroy');
+            Route::delete('/', [AdminNotification::class, 'clearAll'])->name('clear-all');
+        });
 
         /*
         |--------------------------------------------------------------------------

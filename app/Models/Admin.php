@@ -78,4 +78,9 @@ class Admin extends Authenticatable
     {
         return $this->hasMany(AuditTrail::class);
     }
+
+    public function fcmTokens(): HasMany
+    {
+        return $this->hasMany(AdminFcmToken::class);
+    }
 }

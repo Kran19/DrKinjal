@@ -19,14 +19,48 @@
                     style="box-shadow: 0 2px 8px rgba(14, 165, 233, 0.06);">
                 <i class="fas fa-search absolute left-3 top-3 text-stone-400"></i>
             </div> -->
-            <!-- <div class="relative block">
-                <a href="{{ route('admin.notifications.index') }}"
-                    class="text-gray-500 hover:text-gray-700 relative">
+            <!-- Notifications Bell Dropdown -->
+            <div class="relative block">
+                <button id="adminNotifToggle" type="button"
+                    class="relative p-2 text-stone-600 hover:text-sky-600 hover:bg-white/70 rounded-xl transition-all duration-200 focus:outline-none"
+                    title="Notifications">
                     <i class="fas fa-bell text-xl"></i>
-                    <span
-                        class="absolute -top-1 -right-1 bg-rose-500 text-white rounded-full w-5 h-5 text-xs flex items-center justify-center">3</span>
-                </a>
-            </div> -->
+                    <span id="adminNotifBadge"
+                        class="hidden absolute -top-0.5 -right-0.5 bg-rose-500 text-white rounded-full min-w-[20px] h-5 px-1 text-[11px] font-bold flex items-center justify-center shadow">
+                        0
+                    </span>
+                </button>
+
+                <div id="adminNotifDropdown"
+                    class="hidden absolute right-0 mt-2 w-80 sm:w-96 bg-white rounded-2xl shadow-xl border border-sky-100/80 z-50 overflow-hidden">
+                    <div class="flex items-center justify-between px-4 py-3 bg-gradient-to-r from-sky-50 to-stone-50 border-b border-stone-100">
+                        <span class="font-bold text-stone-800 text-sm">Notifications</span>
+                        <div class="flex items-center gap-3">
+                            <button id="enableFirebasePushBtn" type="button"
+                                class="hidden text-xs font-semibold text-amber-600 hover:text-amber-700">
+                                <i class="fas fa-bell mr-1"></i>Enable Push
+                            </button>
+                            <button id="adminNotifMarkAllBtn" type="button"
+                                class="text-xs font-semibold text-sky-600 hover:text-sky-700">
+                                Mark all read
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="adminNotifDropdownList" class="max-h-80 overflow-y-auto">
+                        <div class="px-4 py-6 text-center text-stone-400 text-sm">
+                            Loading notifications...
+                        </div>
+                    </div>
+
+                    <div class="px-4 py-2.5 bg-stone-50 border-t border-stone-100 text-center">
+                        <a href="{{ route('admin.notifications.index') }}"
+                            class="text-xs font-semibold text-sky-600 hover:text-sky-700">
+                            View all notifications <i class="fas fa-arrow-right ml-1"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
             <div class="relative block">
                 <div class="relative group">
                     <button

@@ -103,6 +103,8 @@
     </script>
     @endif
 
+    @include('admin.partials.firebase-notifications')
+
     @stack('scripts')
 </body>
 
